@@ -132,6 +132,102 @@ ul.post-list time {
   font-family: system-ui, -apple-system, sans-serif;
 }
 
+/* ── Tools page ───────────────────────── */
+
+.tool-group h2 {
+  font-size: 0.95rem;
+  font-weight: normal;
+  font-style: italic;
+  color: var(--muted);
+  margin: 2rem 0 0.75rem;
+}
+
+ul.tool-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1rem;
+}
+
+.tool-card {
+  position: relative;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.tool-card:hover,
+.tool-card:focus-within {
+  border-color: rgba(245, 243, 239, 0.4);
+  background: rgba(245, 243, 239, 0.03);
+}
+
+.tool-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.tool-head h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/* the name link covers the whole card; the source link sits above it */
+.tool-link {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.tool-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+
+.tool-link:focus-visible {
+  outline: none;
+}
+
+.tool-card:has(.tool-link:focus-visible) {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.tool-head time,
+.tool-meta {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tool-blurb {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.tool-meta {
+  margin: 0.5rem 0 0;
+  white-space: normal;
+}
+
+.tool-meta a {
+  position: relative;
+  z-index: 1;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-card { transition: none; }
+}
+
 /* ── Post page ────────────────────────── */
 
 article .post-header {

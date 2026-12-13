@@ -4,7 +4,7 @@ export const GET: APIRoute = async ({ site }) => {
   const allPosts = import.meta.glob('./blog/*.md', { eager: true }) as Record<string, any>;
   const publishedPosts = Object.values(allPosts).filter(p => !p.frontmatter.draft);
 
-  const staticPaths = ['/', '/about'];
+  const staticPaths = ['/', '/about', '/tools'];
   const postPaths = publishedPosts.map(p => p.url as string);
 
   const entries = [...staticPaths, ...postPaths]
