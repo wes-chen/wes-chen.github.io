@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadTools } from '../lib/tools';
+import { formatDateDisplay, formatDateAttr } from '../lib/date';
+
+const groups = await loadTools();
+---
+<Base title="Tools" description="Small tools Wesley Chen has built.">
+  <h1>Tools</h1>
+
+  {groups.map(({ group, tools }) => (
+    <section class="tool-group">
+      <h2>{group}</h2>
+      <ul class="tool-grid">
+        {tools.map(tool => (
+          <li class="tool-card">
+            <div class="tool-head">
+              <h3><a href={tool.url} class="tool-link">{tool.name}</a></h3>
+              {tool.updated && (
+                <time datetime={formatDateAttr(tool.updated)}>{formatDateDisplay(tool.updated, 'short')}</time>
+              )}
+            </div>
+            {tool.blurb && <p class="tool-blurb">{tool.blurb}</p>}
+            <p class="tool-meta">
+              {tool.url}
+              {' · '}
+              <a href={`https://github.com/${tool.repo}`}>source</a>
+              {tool.flags.map(flag => <>{' · '}{flag}</>)}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <p class="human-note">These tools were built with Claude. The writing elsewhere on this site is my own.</p>
+</Base>

@@ -36,6 +36,7 @@ import projects from '../data/projects.json';
   ))}
 
   <h2>Projects</h2>
+  <p>Newer things I've built are on the <a href="/tools">tools</a> page.</p>
   {projects.map(proj => (
     <div class="exp-item">
       <p class="exp-title"><a href={proj.url}>{proj.title}</a>{proj.sourceUrl && <> · <a href={proj.sourceUrl}>source</a></>}</p>

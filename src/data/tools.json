@@ -1,0 +1,58 @@
+{
+  "groups": [
+    "Running",
+    "Courses",
+    "Collections"
+  ],
+  "tools": [
+    {
+      "name": "Ticket Desk",
+      "group": "Running",
+      "blurb": "My Sharks season tickets: 44 home games and what each one is worth.",
+      "url": "/ticket-desk/",
+      "repo": "wes-chen/ticket-desk",
+      "flags": [
+        "installable"
+      ]
+    },
+    {
+      "name": "Fantasy",
+      "group": "Running",
+      "blurb": "Fantasy football command center. Time to win.",
+      "url": "/fantasy/",
+      "repo": "wes-chen/fantasy",
+      "flags": []
+    },
+    {
+      "name": "Long-Play",
+      "group": "Courses",
+      "blurb": "A music education, one week of albums at a time.",
+      "url": "/long-play/",
+      "repo": "wes-chen/long-play",
+      "flags": []
+    },
+    {
+      "name": "Homebuyer",
+      "group": "Courses",
+      "blurb": "Wealth is knowledge: a homebuyer course, one lesson a week.",
+      "url": "/homebuyer/",
+      "repo": "wes-chen/homebuyer",
+      "flags": []
+    },
+    {
+      "name": "Wine Cellar",
+      "group": "Collections",
+      "blurb": "Wine inventory.",
+      "url": "/wine-cellar/",
+      "repo": "wes-chen/wine-cellar",
+      "flags": [
+        "installable",
+        "offline"
+      ]
+    }
+  ],
+  "unlisted": [
+    "wes-chen/build-a-website",
+    "wes-chen/totally-real-iq-test"
+  ]
+}
